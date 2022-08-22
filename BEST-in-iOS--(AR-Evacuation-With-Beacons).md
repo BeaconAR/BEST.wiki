@@ -9,27 +9,6 @@ AR-Evacuation With Beacons is the Evacuation support Application with Beacons. A
     <img src="https://user-images.githubusercontent.com/69891604/184859150-8ef583b9-0fb2-4395-9435-5cd54b76807b.PNG" width="200" height="400"/>
 </p>
 
-## Requirements
-- iOS 13.0+ 
-- Xcode 13.1+
-- Swift 5.5+
-- CocoaPods 1.11.3
-- iOS Real Device (Recommended: iphone 12)
-
-## Dependencies
-- **Firebase_iOS_sdk 9.2**
-  -  Firebase Cloud Messaging for APNS(Apple Push Notification System)
-  -  FirebaseMLModelDownloader for Deep Learning Model
-  
-- **TensorflowLiteSwift 2.9.1**
-  -  TensorflowLiteSwift for Model interpreter
-
-## Installation
-
-- Dependencies installation
-```
-    pod install --repo-update
-```
 
 ## How does it works?
 

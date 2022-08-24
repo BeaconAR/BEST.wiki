@@ -35,7 +35,7 @@ This means the packet loss between transmitters and receivers. We defined the pa
 <img width="785" alt="image" src="https://user-images.githubusercontent.com/69891604/186330574-b0276c2c-ce7e-452d-a8c0-63edf9c83efc.png">
 
 We change the packet loss which is -200 to the median value for each columns.
-<img width="462" alt="스크린샷 2022-08-24 오후 1 43 23" src="https://user-images.githubusercontent.com/69891604/186330719-23a58476-dfca-417d-8c56-0446521ff424.png">
+<img width="785" alt="스크린샷 2022-08-24 오후 1 43 23" src="https://user-images.githubusercontent.com/69891604/186330719-23a58476-dfca-417d-8c56-0446521ff424.png">
 
 
 ## Hypothesis 2

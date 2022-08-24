@@ -11,14 +11,13 @@
 * **Devices were held by person.**
 * **KSW building was divided into 31 cells**
 
-## Collecting Dataset
-  TODO: how did we collect the data
-### Training Dataset
-### Test Dataset
-## DNN Classification Model
-  TODO: about the DNN
 ## Experiment result
-  Result is not good why?
+||Training|Validation|Test|
+|-|-------|----------|----|
+|accuracy|0.0|0.0|0.0|
+|precision|0.0|0.0|0.0|
+|recall|0.0|0.0|0.0|
+|F1score|0.0|0.0|0.0|  
 ### Hypothesis 1
   TODO: issue about the packet loss & how we solved it
 ### Hypothesis 2

@@ -66,4 +66,4 @@ As you can see, 7, 4, 5, and 22 are in descending order of training and validati
 This picture is an overview of indoor localization. **In mobile, the filtered data will be preprocessed. We try to reduce the loss of the packet. 2 continuous RSSI vectors will be combined into one by choosing the higher value.** Then, the ported model will estimate the probabilities of the entire cells. We are going to use the max value among these.
 
 ## Indoor Localization for moving people
-  about the algorithms -> with the diagram
+Since we had a hard time positioning the moving person, we fusioned the compass sensor and the result of the model. 

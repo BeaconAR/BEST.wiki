@@ -12,12 +12,14 @@
 * **KSW building was divided into 31 cells**
 
 ## Experiment result
+At first, experiment result was not good enough in real world test. After we collect the training and validation data, we rerun the application to collect the real test data in different date.
 ||Training|Validation|Test|
 |-|-------|----------|----|
-|accuracy|0.0|0.0|0.0|
-|precision|0.0|0.0|0.0|
-|recall|0.0|0.0|0.0|
-|F1score|0.0|0.0|0.0|  
+|accuracy|0.9152|0.8493|0.1874|
+|precision|0.9270|0.8694|0.1263|
+|recall|0.9031|0.8374|0.1263|
+|F1score|0.9137|0.8478|0.1093|  
+** We made 2 hypothesis to figure out the failure.**
 ### Hypothesis 1
   TODO: issue about the packet loss & how we solved it
 ### Hypothesis 2

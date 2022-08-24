@@ -5,7 +5,12 @@
 * **Model would estimate the cell(The building was separated into 31 cells) that user located.** This may not estimate the exact location of user, however the accuracy would be improved and the accuracy is more important than the exact location. 
 
 ## Experiment Setting
-  TODO: add the setting
+* **Place: KSW Building**
+* **Device: iPhone12, Galaxy A30**
+* **22 Beacons were installed on the ceilings and at the top of the wall**
+* **Devices were held by person.**
+* **KSW building was divided into 31 cells**
+
 ## Collecting Dataset
   TODO: how did we collect the data
 ### Training Dataset

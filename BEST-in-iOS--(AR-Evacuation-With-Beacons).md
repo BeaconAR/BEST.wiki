@@ -115,6 +115,8 @@ R is system noise, Q is measurement noise, and there are 3 vector. stateVector i
 
 ### VectorService
 In VectorService, we calculate the angle to direction in 2d coordinate. Also, we use atan2 function to find out angle between 2 points. 
+
+
 <img width="246" alt="image" src="https://user-images.githubusercontent.com/69891604/186326529-ce7d5aaa-730f-408b-8694-a949acc47bf9.png">
 
 ```swift

@@ -21,7 +21,7 @@ At first, experiment result was not good enough in real world test. After we col
 |F1score|0.9137|0.8478|0.1093|  
 
 
-** We made 2 hypothesis to figure out the failure.**
+**We made 2 hypothesis to figure out the failure.**
 
 ### Hypothesis 1
   TODO: issue about the packet loss & how we solved it

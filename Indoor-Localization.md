@@ -60,6 +60,10 @@ As you can see, 7, 4, 5, and 22 are in descending order of training and validati
 
 
 ## Overview of Indoor Localization
-  is it necessary?
+<img width="785" alt="스크린샷 2022-08-24 오후 2 43 28" src="https://user-images.githubusercontent.com/69891604/186339727-3b341a77-d6ab-4ec7-aacc-9ec4f92c685f.png">
+
+
+This picture is an overview of indoor localization. **In mobile, the filtered data will be preprocessed. We try to reduce the loss of the packet. 2 continuous RSSI vectors will be combined into one by choosing the higher value.** Then, the ported model will estimate the probabilities of the entire cells. We are going to use the max value among these.
+
 ## Indoor Localization for moving people
   about the algorithms -> with the diagram

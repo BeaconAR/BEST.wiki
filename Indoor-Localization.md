@@ -52,8 +52,11 @@ If we use whole 22 beacon RSSI as an input, the model would be confused. As the 
 
 
 # Experiment result
-## Finding the Optimal N based on preprocessed with median value
+### Finding the Optimal N based on preprocessed with median value
 <img width="785" alt="스크린샷 2022-08-24 오후 2 40 06" src="https://user-images.githubusercontent.com/69891604/186338127-5ec29cb0-304a-4486-ac43-9837309fb89b.png">
+
+
+As you can see, 7, 4, 5, and 22 are in descending order of training and validation accuracy. However, the test accuracy of 4 beacons is the highest. So we select optimal N as 4.
 
 
 ## Overview of Indoor Localization

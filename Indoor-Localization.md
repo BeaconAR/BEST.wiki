@@ -11,7 +11,7 @@
 * **Devices were held by person.**
 * **KSW building was divided into 31 cells**
 
-## Experiment result
+# Experiment result
 At first, experiment result was not good enough in real world test. After we collect the training and validation data, we rerun the application to collect the real test data in different date.
 ||Training|Validation|Test|
 |-|-------|----------|----|
@@ -23,11 +23,18 @@ At first, experiment result was not good enough in real world test. After we col
 
 **We made 2 hypothesis to figure out the failure.**
 
-### Hypothesis 1
-  TODO: issue about the packet loss & how we solved it
-### Hypothesis 2
+## Hypothesis 1
+### Beacon's transmitting frequency and the mobile's receiving frequency are different.
+* **Beacon's advertising interval: 100ms**
+* **iOS/Android receiving frequency: 1000ms - ⍺**
+This means the packet loss between transmitters and receivers. We defined the packet loss as -200 dbm. The solution for the packet loss would be using median value of N-th beacon RSSI.
+
+
+<img width="785" alt="image" src="https://user-images.githubusercontent.com/69891604/186330574-b0276c2c-ce7e-452d-a8c0-63edf9c83efc.png">
+
+## Hypothesis 2
   TODO: issue about the preprocessing & how we solved it
-## Experiment result
+# Experiment result
 ## Overview of Indoor Localization
   is it necessary?
 ## Indoor Localization for moving people

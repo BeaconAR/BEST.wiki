@@ -66,11 +66,7 @@ As you can see, 7, 4, 5, and 22 are in descending order of training and validati
 This picture is an overview of indoor localization. **In mobile, the filtered data will be preprocessed. We try to reduce the loss of the packet. 2 continuous RSSI vectors will be combined into one by choosing the higher value.** Then, the ported model will estimate the probabilities of the entire cells. We are going to use the max value among these.
 
 ## Indoor Localization for moving people
-Since we had a hard time positioning the moving person, we fusioned the compass sensor and the result of the model. By comparing the compass sensor and model result, the accuracy of indoor localization for moving person improved. Also, based on the variation of RSSI value in a stationary status, the Kalman filter is re-initialized when a certain amount is over the threshold.
+Since we had a hard time positioning the moving person, we fusioned the compass sensor and the result of the model. By comparing the compass sensor and model result, the accuracy of indoor localization for moving person improved. Also, based on the variation of RSSI value in a stationary status, the Kalman filter is re-initialized when a certain amount is over the threshold. 
 
 ![제목 없는 다이어그램 drawio (2)](https://user-images.githubusercontent.com/69891604/186340323-4a61492b-80ac-4577-b837-0acd9a3526a8.png)
-
-```swift
-
-```
 

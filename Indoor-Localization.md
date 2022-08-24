@@ -29,7 +29,7 @@ At first, experiment result was not good enough in real world test. After we col
 * **iOS/Android receiving frequency: 1000ms - ⍺**
 
 
-This means the packet loss between transmitters and receivers. We defined the packet loss as -200 dbm. The solution for the packet loss would be using median value of N-th beacon RSSI.
+This means the packet loss between transmitters and receivers. We defined the packet loss as -200 dbm. The solution for the packet loss would be using median value of N-th beacon RSSI. Since the normal distribution for each beacon is biased, when beacon1's RSSI distribution is biased -200, this meant the beacon1 is far away from the device. On the other hand, if the beacon2's RSSI distribution is biased -60, this meant the beacon2 is near. And the packet loss would be change to the median value which is not -200.
 
 
 <img width="785" alt="image" src="https://user-images.githubusercontent.com/69891604/186330574-b0276c2c-ce7e-452d-a8c0-63edf9c83efc.png">

@@ -52,22 +52,8 @@ If we use whole 22 beacon RSSI as an input, the model would be confused. As the 
 
 
 # Experiment result
-
-
-| N | Training | Validation | Test |
-| -- | -- | -- | -- |
-| 22 | Accuracy | 0.9152 | Accuracy | 0.8493 | Accuracy | 0.1874 | 
-| Precision | 0.9270 | Precision | 0.8654 | Precision | 0.1263 |
-| Loss | 0.9031 | Loss | 0.8374 | Recall | 0.1263 |
-| 7 | Accuracy | 0.9551 | Accuracy | 0.9515 | Accuracy | 0.4699 |
-| Precision | 0.9574 | Precision | 0.9535 | Precision | 0.4701 |
-| Loss | 0.1199 | Loss | 0.1564 | Recall | 0.4699 |
-| 5 | Accuracy | 0.8995 | Accuracy | 0.8998 | Accuracy | 0.7200 |
-| Precision | 0.9051 | Precision | 0.9074 | Precision | 0.7350 |
-| Loss | 0.2451 | Loss | 0.2544 | Recall | 0.7200 |
-| 4 | Accuracy | 0.9140 | Accuracy | 0.9148 | Accuracy | 0.7797 |
-| Precision | 0.9237 | Precision | 0.9236 | Precision | 0.7945 |
-| Loss | 0.2222 | Loss | 0.2348 | Recall | 0.7797 |
+## Finding the Optimal N based on preprocessed with median value
+<img width="785" alt="스크린샷 2022-08-24 오후 2 40 06" src="https://user-images.githubusercontent.com/69891604/186338127-5ec29cb0-304a-4486-ac43-9837309fb89b.png">
 
 
 ## Overview of Indoor Localization

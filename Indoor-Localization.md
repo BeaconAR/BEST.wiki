@@ -39,7 +39,18 @@ We change the packet loss which is -200 to the median value for each columns.
 
 
 ## Hypothesis 2
-  TODO: issue about the preprocessing & how we solved it
+If we use whole 22 beacon RSSI as an input, the model would be confused. As the distance between beacon and device increases, the fluctuation pattern of RSSI is not comparable. Therefore, the need to find the optimal top N of beacons occurred. The solution for the hypothesis 2 is finding out the optimal top N beacons to use as a valid value. When we selected the optimal N, others will be -200 dbm as an invalid value. The table shows the dataset when the optimal N is 4.
+
+| Beacon1 | Beacon2 | Beacon3 | Beacon4 | Beacon5 | Beacon6 | … | beacon19 | beacon20 | beacon22 |
+| -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
+| -75.63 | -75.33 | -68.95 | -200 | -200 | -200 | … | -200 | -200 | -56.95 |
+| -78.25 | -74.24 | -69.60 | -200 | -200 | -200 | … | -200 | -200 | -54.14 |
+| -76.17 | -73.58 | -69.18 | -200 | -200 | -200 | … | -200 | -200 | -56.95 |
+| -75.63 | -73.14 | -68.95 | -200 | -200 | -200 | … | -200 | -200 | -58.27 |
+| -74.37 | -73.58 | -68.76 | -200 | -200 | -200 | … | -200 | -200 | -59.56 |
+| -75.63 | -73.56 | -68.95 | -200 | -200 | -200 | … | -200 | -200 | -57.11 |
+
+
 # Experiment result
 ## Overview of Indoor Localization
   is it necessary?

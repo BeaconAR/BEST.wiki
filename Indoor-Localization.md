@@ -1,5 +1,5 @@
 ## Why Multi-Classification for Indoor Localization in specific place
-  Multi-classificiation in indoor localization provides:
+  **Multi-classificiation in indoor localization provides:**
 * **Consideration of specific indoor environment and building constructions** Every building has various indoor environment and building constructions. Even if two different locations are in same building, the environment and construction can be different. For example, the basement and hallway in same building.
 * **Trilateration with regression model cannot be the answer.** In KSW building, RSSI from beacons that are installed at the ceilings and top of the wall didn't decrease exponentially.
 * **Model would estimate the cell(The building was separated into 31 cells) that user located.** This may not estimate the exact location of user, however the accuracy would be improved and the accuracy is more important than the exact location. 

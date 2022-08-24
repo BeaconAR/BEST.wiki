@@ -68,5 +68,4 @@ This picture is an overview of indoor localization. **In mobile, the filtered da
 ## Indoor Localization for moving people
 Since we had a hard time positioning the moving person, we fusioned the compass sensor and the result of the model. By comparing the compass sensor and model result, the accuracy of indoor localization for moving person improved. Also, based on the variation of RSSI value in a stationary status, the Kalman filter is re-initialized when a certain amount is over the threshold. 
 
-![제목 없는 다이어그램 drawio (2)](https://user-images.githubusercontent.com/69891604/186340323-4a61492b-80ac-4577-b837-0acd9a3526a8.png)
-
+<img width="785"  src="https://user-images.githubusercontent.com/69891604/186340323-4a61492b-80ac-4577-b837-0acd9a3526a8.png">

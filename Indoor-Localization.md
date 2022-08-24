@@ -22,6 +22,7 @@ At first, experiment result was not good enough in real world test. After we col
 
 
 ** We made 2 hypothesis to figure out the failure.**
+
 ### Hypothesis 1
   TODO: issue about the packet loss & how we solved it
 ### Hypothesis 2

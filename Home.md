@@ -1,7 +1,7 @@
 What Is BEST For?
 ======================
 
-BEST is Beacon-based Indoor Fire Evacuation System.  The proposed system offers the safest path based on accurate location with a user-friendly visual supplement.
+BEST is Beacon-based Indoor Fire Evacuation System. The proposed system offers the safest path based on accurate location with a user-friendly visual supplement.   
 
 When designing this system, we were adhering to the following principles:
 
@@ -24,11 +24,13 @@ There are 4 sections to illustrate Best; Localization, Server, Algorithm, Neviga
 <img src=https://github.com/BeaconAR/BEST/blob/main/image/SystemOverview.png>
 
 
+
 ### Localization
 To determine the user's position, beacons and mobile devices were employed. Additionally, the DNN machine learning model and the Kalman filter were applied to increase the localization's accuracy. The user’s smartphone reads the raw RSSI data from the beacon signal. Kalman filtered was used to reduce RSSI fluctuation. Based on the variation of RSSI value in a stationary status, the Kalman filter is re-initialized when a certain amount is over the threshold.   
 As the following below, it filtered the RSSI value recursively and rearranged to yield.
 <img src=https://github.com/BeaconAR/BEST/blob/main/image/wiki_home_kalman.png >
 Then the DNN classification model was used to estimate the current position and send it to the server. And also, suitable for fire evacuation systems which has lots of unexpected situations.
+
 
 
 ### Server
@@ -41,8 +43,10 @@ The previous image demonstrates how the data transmission works on each device.
 * With both temperature and humidity data, the algorithm provides the optimal path.
 
 
+
 ### Algorithm
 The Q-learning algorithm, a form of Reinforcement learning (RL), is used by the server to provide the evacuation route. The shortest path has typically been the primary consideration when designing evacuation path-finding algorithms. Concidering the congestion and the location of the fire adds the wight of each cell and suggest the safest path to evacuate. 
+
 
 
 ### Nevigation System

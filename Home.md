@@ -30,6 +30,7 @@ As the following below, it filtered the RSSI value recursively and rearranged to
 Then the DNN classification model was used to estimate the current position and send it to the server. And also, suitable for fire evacuation systems which has lots of unexpected situations.
 
 ### Server
+The server monitors the environment by using Raspberry Pi and ESP32. Both of this device gather temperature and humidity data from sensors(DHT11, DHT22) to detect the fire. Raspberry Pi also receives signals from beacons and keeps track of the available beacons. When the Raspberry Pi detects a malfunction beacon the cell state will change to a fire cell. The server notifies users using Firebase Cloud Messaging (FCM) once it receives a report that a fire has broken out. Based on the location of each user Sensor-based disaster circumstance and congestion are taken into account in realtime when computing the path. The optimal route for each user is transmitted to the user’s smartphone. 
 <img src=https://github.com/BeaconAR/BEST/blob/main/image/wiki_home_server.png>
 
 

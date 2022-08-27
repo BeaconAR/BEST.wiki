@@ -58,5 +58,5 @@ The navigation system employed the following methodology to effectively visualiz
 
 
 
-### Where to Go Now
+## Where to Go Now
 We highly commend you to go through each tutorial for the platform that you are building for. The side pane of has it all.

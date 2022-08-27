@@ -32,6 +32,11 @@ Then the DNN classification model was used to estimate the current position and 
 ### Server
 The server monitors the environment by using Raspberry Pi and ESP32. Both of this device gather temperature and humidity data from sensors(DHT11, DHT22) to detect the fire. Raspberry Pi also receives signals from beacons and keeps track of the available beacons. When the Raspberry Pi detects a malfunction beacon the cell state will change to a fire cell. The server notifies users using Firebase Cloud Messaging (FCM) once it receives a report that a fire has broken out. Based on the location of each user Sensor-based disaster circumstance and congestion are taken into account in realtime when computing the path. The optimal route for each user is transmitted to the user’s smartphone. 
 <img src=https://github.com/BeaconAR/BEST/blob/main/image/wiki_home_server.png>
+The previous image demonstrates how the data transmission works on each device. To sum up, here are the key facts:
+
+*The server gets the temperature and humidity data from the sensors
+
+*With both temperature and humidity data, the algorithm provides the optimal path.
 
 
 ### Algorithm

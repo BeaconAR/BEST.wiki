@@ -182,6 +182,7 @@ fun onUpdateFrame(textView: TextView, frameTime: FrameTime) {
          anchorNode.worldPosition = Vector3(position?.tx()!!, position.ty(), position.tz())
      ...
 }
+```
 
 After it renders 3D arrow, it updates angle of the arrow based on direction of `DirectionRepository`. It supposed that user look towards the south.
 ``` kotlin

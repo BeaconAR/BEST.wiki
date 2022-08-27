@@ -32,7 +32,7 @@ As the following below, it filtered the RSSI value recursively and rearranged to
 Then the DNN classification model was used to estimate the current position and send it to the server. And also, suitable for fire evacuation systems which has lots of unexpected situations.
 
 ### Server
-
+<img src=https://github.com/BeaconAR/BEST/blob/main/image/wiki_home_server.png>
 ### Algorithm
 
 ### Nevigation System

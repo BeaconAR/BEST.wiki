@@ -55,3 +55,8 @@ The navigation system employed the following methodology to effectively visualiz
 * By displaying a user-friendly 3D AR arrow on the center, it was possible to guide children and foreign users who are not familiar to English.
 
 * The current position and direction were indicated through a 2D map. On the screen, it informed the evacuee the dangerous area such as congestion or fire occurred by coloring on the map.
+
+
+
+### Where to Go Now
+We highly commend you to go through each tutorial for the platform that you are building for. The side pane of has it all.

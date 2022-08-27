@@ -26,9 +26,10 @@ navigation.
 <img src=https://github.com/BeaconAR/BEST/blob/main/image/SystemOverview.png>
 
 ### Localization
-To determine the user's position, beacons and mobile devices were employed. Additionally, the DNN machine learning model and the Kalman filter were applied to increase the localization's accuracy. The user’s smartphone reads the raw RSSI data from the beacon signal. Kalman filtered was used to reduce RSSI fluctuation.   
+To determine the user's position, beacons and mobile devices were employed. Additionally, the DNN machine learning model and the Kalman filter were applied to increase the localization's accuracy. The user’s smartphone reads the raw RSSI data from the beacon signal. Kalman filtered was used to reduce RSSI fluctuation. Based on the variation of RSSI value in a stationary status, the Kalman filter is re-initialized when a certain amount is over the threshold.   
 As the following below, it filtered the RSSI value recursively and rearranged to yield.
 <img src=https://github.com/BeaconAR/BEST/blob/main/image/wiki_home_kalman.png >
+Then the DNN classification model was used to estimate the current position and send it to the server. And also, suitable for fire evacuation systems which has lots of unexpected situations.
 
 ### Server
 

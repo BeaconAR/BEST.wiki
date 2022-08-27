@@ -77,5 +77,126 @@ private fun getModelOutput(rssiList: MutableList<Float>) {
 ```
 
 
+There was a limit to assume the location of the user using only the model output. So, we used the output of the model and user direction together based on the compass sensor of Android device.
+```kotlin
+private fun filterErrorWithHeading(previousLocation: Position, currentLocation: Position = Position.unknown): Position {
+      if (previousLocation == Position.unknown || currentLocation == Position.unknown) return Position.unknown
 
+      val adjacentCellList = mutableListOf<String>()
+      val adjacentCells = AdjacentCell.valueOf(previousLocation.position).cell.toList()
+      for (cell in adjacentCells) {
+         if (cell is List<*>) {
+            val list = cell.filterIsInstance<Position>()
+            list.forEachIndexed { _, value ->
+               adjacentCellList.add(value.position)
+            }
+         } else {
+            adjacentCellList.add(cell.toString())
+         }
+      }
 
+      val userDirection = directionRepository.userDirection.value
+
+      // if currentLocation is adjacent to previousLocation
+      if (adjacentCellList.contains(currentLocation.position)) {
+         var candidateCells = adjacentCells[userDirection?.index!!]
+         val newCandidateCells = mutableListOf<Position>()
+
+         if (candidateCells is List<*>) {
+            val list = candidateCells.filterIsInstance<Position>()
+            list.forEach { value ->
+               newCandidateCells.add(Position.valueOf(value.position))
+            }
+         } else {
+            newCandidateCells.add(Position.valueOf(candidateCells.toString()))
+         }
+         newCandidateCells.removeAll { it == Position.unknown }
+         // if candidate cell and direction and heading are same, use current cell
+         return if (newCandidateCells.contains(currentLocation)) {          
+            currentLocation
+         } else {
+            // if adjacent cell, direction and heading are not same, use previous cell           
+            previousLocation
+         }
+      } else {
+         // if currentLocation is not adjacent to previousLocation
+         // user heading and angle between previous location and the result are same, the user moves fast
+         val currentPair = locationRepository.calculateCenter(currentLocation.position)
+         val currentX = currentPair.first
+         val currentY = currentPair.second
+
+         val previousPair = locationRepository.calculateCenter(previousLocation.position)
+         val previousX = previousPair.first
+         val previousY = previousPair.second
+         val direction = directionRepository.classifyDirection(directionRepository.vectorBetween2Points(previousX!!, previousY!!, currentX!!, currentY!!))
+
+         // user can go to candidate cell in same direction
+         return if (direction == userDirection) {           
+            var candidateCells = adjacentCells[direction?.index!!]
+
+            var newCells = mutableListOf<Position>()
+            if (candidateCells is List<*>) {
+               val list = candidateCells.filterIsInstance<Position>()
+               list.forEach { value ->
+                  newCells.add(Position.valueOf(value.position))
+               }
+            } else {
+               newCells.add(Position.valueOf(candidateCells.toString()))
+            }
+            newCells.removeAll { it == Position.unknown }
+
+            if (newCells.isEmpty()) {
+               previousLocation
+            } else {
+               newCells.first()
+            }
+         } else {    
+            previousLocation
+         }
+      }
+   }
+```
+### DirectionRepository
+DirectionRepository saves direction and heading informations. `vectorBetween2Points` calculates find out angle between two points using atan2 function.
+``` kotlin
+fun vectorBetween2Points(previousX: Float, previousY: Float, currentX: Float, currentY: Float): Float {
+      var degree: Float
+      val tan = atan2(previousX - currentX, previousY - currentY) * 180 / Math.PI
+
+      degree = if (tan < 0) {
+         (-tan).toFloat() + 180f
+      } else {
+         180f - tan.toFloat()
+      }
+      return degree
+   }
+```
+
+### ArRenderable
+ArRenderable renders 3d arrow object at the center of the camera angle. It extracts camera position and update the worldposition of the anchorNode every per frame.
+```kotlin
+fun onUpdateFrame(textView: TextView, frameTime: FrameTime) {
+      val frame = arFragment.arSceneView.arFrame ?: return
+
+     val position = frame.camera?.pose?.compose(Pose.makeTranslation(0f, 0f, -2f))?.extractTranslation()
+         anchorNode.worldPosition = Vector3(position?.tx()!!, position.ty(), position.tz())
+     ...
+}
+
+After it renders 3D arrow, it updates angle of the arrow based on direction of `DirectionRepository`. It supposed that user look towards the south.
+``` kotlin
+ directionRepository.arrowDegree.value?.let {
+            val pointDirection = directionRepository.classifyDirection(it)
+            val headingDirection = directionRepository.classifyDirection(directionRepository.userCurrentHeading.value!!)
+            when (pointDirection.index - headingDirection.index) {
+               // forward
+               0 -> transformableNode.localRotation = Quaternion.eulerAngles(Vector3(0f, 180f, 0f))
+               // right
+               -1 -> transformableNode.localRotation = Quaternion.eulerAngles(Vector3(0f, 90f, 0f))
+               // left
+               1 -> transformableNode.localRotation = Quaternion.eulerAngles(Vector3(0f, 270f, 0f))
+               // backward
+               else -> transformableNode.localRotation = Quaternion.eulerAngles(Vector3(0f, 0f, 0f))
+            }         
+         }
+```

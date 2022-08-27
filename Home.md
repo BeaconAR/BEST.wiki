@@ -17,6 +17,8 @@ areas and the users location were viewed and the
 users will be guide With a 3D Augmented Reality (AR)
 navigation.
 
+###### Hardware: iPhone 12, Galaxy A30, ESP32, Raspberry Pi, DHT11, DHT22
+
 
 ## Parts of the BEST
 
@@ -24,7 +26,9 @@ navigation.
 <img src=https://github.com/BeaconAR/BEST/blob/main/image/SystemOverview.png>
 
 ### Localization
-To determine the user's position, beacons and mobile devices were employed. Additionally, the DNN machine learning model and the Kalman filter were applied to increase the localization's accuracy. As the following below, it filtered the RSSI value recursively and rearranged to yield.
+To determine the user's position, beacons and mobile devices were employed. Additionally, the DNN machine learning model and the Kalman filter were applied to increase the localization's accuracy. 
+
+The user’s smartphone reads the raw RSSI data from the beacon signal. Kalman filtered was used to reduce RSSI fluctuation. As the following below, it filtered the RSSI value recursively and rearranged to yield.
 <img src=https://github.com/BeaconAR/BEST/blob/main/image/wiki_home_kalman.png >
 
 ### Server
@@ -39,4 +43,4 @@ The navigation system employed the following methodology to effectively visualiz
 * The current position and direction were indicated through a 2D map. On the screen, it informed the evacuee the dangerous area such as congestion or fire occurred by coloring on the map.
 
 
-** Hardware : iPhone 12, Galaxy A30, ESP32, Raspberry Pi, DHT11, DHT22
+

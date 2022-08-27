@@ -34,9 +34,9 @@ The server monitors the environment by using Raspberry Pi and ESP32. Both of thi
 <img src=https://github.com/BeaconAR/BEST/blob/main/image/wiki_home_server.png>
 The previous image demonstrates how the data transmission works on each device. To sum up, here are the key facts:
 
-*The server gets the temperature and humidity data from the sensors
+* The server gets the temperature and humidity data from the sensors
 
-*With both temperature and humidity data, the algorithm provides the optimal path.
+* With both temperature and humidity data, the algorithm provides the optimal path.
 
 
 ### Algorithm

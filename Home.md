@@ -26,4 +26,11 @@ navigation.
 
 ### Server
 
-### AR
+### Algorithm
+
+### Nevigation System
+The navigation system employed the following methodology to effectively visualize the optimal path:
+
+* By displaying a user-friendly 3D AR arrow on the center, it was possible to guide children and foreign users who are not familiar to English.
+
+* The current position and direction were indicated through a 2D map. On the screen, it informed the evacuee the dangerous area such as congestion or fire occurred by coloring on the map.

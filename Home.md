@@ -23,6 +23,8 @@ navigation.
 <img src=https://github.com/BeaconAR/BEST/blob/main/image/SystemOverview.png>
 
 ### Localization
+To determine the user's position, beacons and mobile devices were employed. Additionally, the DNN machine learning model and the Kalman filter were applied to increase the localization's accuracy. As the following below, it filtered the RSSI value recursively and rearranged to yield.
+<img src=https://github.com/BeaconAR/BEST/blob/main/image/wiki_home_kalman.png >
 
 ### Server
 

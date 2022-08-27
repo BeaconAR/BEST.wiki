@@ -17,7 +17,6 @@ areas and the users location were viewed and the
 users will be guide With a 3D Augmented Reality (AR)
 navigation.
 
-* Hardware : iPhone 12, Galaxy A30, ESP32, Raspberry Pi, DHT11, DHT22
 
 ## Parts of the BEST
 
@@ -38,3 +37,6 @@ The navigation system employed the following methodology to effectively visualiz
 * By displaying a user-friendly 3D AR arrow on the center, it was possible to guide children and foreign users who are not familiar to English.
 
 * The current position and direction were indicated through a 2D map. On the screen, it informed the evacuee the dangerous area such as congestion or fire occurred by coloring on the map.
+
+
+** Hardware : iPhone 12, Galaxy A30, ESP32, Raspberry Pi, DHT11, DHT22

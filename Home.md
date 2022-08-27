@@ -34,6 +34,7 @@ Then the DNN classification model was used to estimate the current position and 
 
 
 ### Algorithm
+The Q-learning algorithm, a form of Reinforcement learning (RL), is used by the server to provide the evacuation route. The shortest path has typically been the primary consideration when designing evacuation path-finding algorithms. Concidering the congestion and the location of the fire adds the wight of each cell and suggest the safest path to evacuate. 
 
 
 ### Nevigation System

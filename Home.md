@@ -19,8 +19,8 @@ navigation.
 Parts of the BEST
 ======================
 
-*Software : Develop an algorithm that can evacuate people efficiently.
+* Software : Develop an algorithm that can evacuate people efficiently.
 
-*Hardware : Using Beacons which consumes less energy to locate every floor.
+* Hardware : Using Beacons which consumes less energy to locate every floor.
 
 <img src=https://github.com/BeaconAR/BEST/blob/main/image/SystemOverview.png>

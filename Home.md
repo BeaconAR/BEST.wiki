@@ -19,8 +19,11 @@ navigation.
 Parts of the BEST
 ======================
 
-* Software : Develop an algorithm that can evacuate people efficiently.
-
-* Hardware : Using Beacons which consumes less energy to locate every floor.
+* Hardware : iPhone 12, Galaxy A30, ESP32, Raspberry Pi, DHT11, DHT22
 
 <img src=https://github.com/BeaconAR/BEST/blob/main/image/SystemOverview.png>
+# Localization
+
+# Server
+
+# AR

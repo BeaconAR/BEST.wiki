@@ -21,9 +21,8 @@ Hardware: iPhone 12, Galaxy A30, ESP32, Raspberry Pi, DHT11, DHT22
 
 
 ## Parts of the BEST
-
-
 <img src=https://github.com/BeaconAR/BEST/blob/main/image/SystemOverview.png>
+There are 4 sections to illustrate Best; Localization, Server, Algorithm, Nevigation System.
 
 ### Localization
 To determine the user's position, beacons and mobile devices were employed. Additionally, the DNN machine learning model and the Kalman filter were applied to increase the localization's accuracy. The user’s smartphone reads the raw RSSI data from the beacon signal. Kalman filtered was used to reduce RSSI fluctuation. Based on the variation of RSSI value in a stationary status, the Kalman filter is re-initialized when a certain amount is over the threshold.   
@@ -33,10 +32,14 @@ Then the DNN classification model was used to estimate the current position and 
 
 ### Server
 <img src=https://github.com/BeaconAR/BEST/blob/main/image/wiki_home_server.png>
+
+
 ### Algorithm
+
 
 ### Nevigation System
 The navigation system employed the following methodology to effectively visualize the optimal path:
+
 
 * By displaying a user-friendly 3D AR arrow on the center, it was possible to guide children and foreign users who are not familiar to English.
 

@@ -16,8 +16,7 @@ areas and the users location were viewed and the
 users will be guide With a 3D Augmented Reality (AR)
 navigation.
 
-# Parts of the BEST
-======================
+## Parts of the BEST
 
 * Hardware : iPhone 12, Galaxy A30, ESP32, Raspberry Pi, DHT11, DHT22
 

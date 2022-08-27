@@ -22,8 +22,9 @@ Parts of the BEST
 * Hardware : iPhone 12, Galaxy A30, ESP32, Raspberry Pi, DHT11, DHT22
 
 <img src=https://github.com/BeaconAR/BEST/blob/main/image/SystemOverview.png>
-# Localization
 
-# Server
+## Localization
 
-# AR
+## Server
+
+## AR

@@ -9,4 +9,4 @@ Q-learning algorithm finds the optimal cell for the following action which lead 
 
 In our propsed Q-learning, server calculates efficiency of path for every availiable exits.
 
-After that server return one of the two most effective path by ratio of their efficiency.
+Server returns one of the two most effective path by ratio of their efficiency.

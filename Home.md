@@ -27,7 +27,6 @@ navigation.
 
 ### Localization
 To determine the user's position, beacons and mobile devices were employed. Additionally, the DNN machine learning model and the Kalman filter were applied to increase the localization's accuracy. 
-
 The user’s smartphone reads the raw RSSI data from the beacon signal. Kalman filtered was used to reduce RSSI fluctuation. As the following below, it filtered the RSSI value recursively and rearranged to yield.
 <img src=https://github.com/BeaconAR/BEST/blob/main/image/wiki_home_kalman.png >
 

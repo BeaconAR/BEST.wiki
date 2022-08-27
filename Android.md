@@ -38,4 +38,44 @@ beaconManager.startRangingBeacons(region)
 ```
 
 
+### LocalizationManager
+LocalizationManager utilizes RSSI received from the beacons as an input of DNN model and estimates user location from model output. The DNN model is downloaded from firebase. 
+The code block below is how to get model output. Since the each cell location comes out with the probability, the highest probability cell is the estimated location.
+
+``` kotlin
+private fun getModelOutput(rssiList: MutableList<Float>) {
+      val labelNum = 31
+      val input = ByteBuffer.allocateDirect(4 * rssiList.size).order(ByteOrder.nativeOrder())
+
+      for (i in 0 until rssiList.size) {
+         input.putFloat(rssiList[i])
+      }
+      // set buffer size
+      val bufferSize = labelNum * java.lang.Float.SIZE / java.lang.Byte.SIZE
+      val modelOutput = ByteBuffer.allocateDirect(bufferSize).order(ByteOrder.nativeOrder())
+      
+      // run DNN model
+      interpreter?.run(input, modelOutput)
+      modelOutput.rewind()
+      val probabilities = modelOutput.asFloatBuffer()
+
+      try {
+         val probabilityArray = mutableListOf<Float>()
+
+         for (i in 0 until probabilities.capacity()) {
+            val probability = probabilities.get(i)
+            probabilityArray.add(probability)
+         }
+
+         // highest probability is the estimated location
+         val maxProbability = probabilityArray.maxOrNull()
+         // map probability values ​​to labels 
+         var mappedLabel: String = BeaconConstants.labelList[probabilityArray.indexOf(maxProbability)]
+      } catch (e: IOException) {
+         Log.e("$$$ Output Error $$$", e.toString())
+      }
+```
+
+
+
 

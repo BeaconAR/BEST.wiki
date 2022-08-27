@@ -5,13 +5,12 @@ BEST is Beacon-based Indoor Fire Evacuation System.  The proposed system offers 
 
 When designing this system, we were adhering to the following principles:
 
-* High Accuracy of Indoor Localization:  The RSSI values of the beacon
+* **High Accuracy of Indoor Localization:**  The RSSI values of the beacon
 signals are filtered with Kalman Filter, and to calculate
 the distance of the receiver and the transmitters. Machine
 learning models were used for locating the user.
-* Provideing Optimized Route algorithm in Real-Time : For dynamic individual fire evacuation path, q-learning Algorithm derives route considering the hazards and the components of buildings. The optimal evacuation algorithm avoids congestion by using multiple exits. Finally, the optimized route will be sent to each user in real-time.
-User-friendly Navigation: The solution of a sight-blocking situation, user-friendly
-* AR technology was adopted. In the 2D map the congestion
+* **Provideing Optimized Route algorithm in Real-Time:** For dynamic individual fire evacuation path, q-learning Algorithm derives route considering the hazards and the components of buildings. The optimal evacuation algorithm avoids congestion by using multiple exits. Finally, the optimized route will be sent to each user in real-time.
+* **User-friendly Navigation:** The solution of a sight-blocking situation, user-friendly AR technology was adopted. In the 2D map the congestion
 areas and the users location were viewed and the
 users will be guide With a 3D Augmented Reality (AR)
 navigation.

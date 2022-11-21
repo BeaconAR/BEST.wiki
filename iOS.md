@@ -58,43 +58,51 @@ Map2DViewController can user see the 2D map. Map2DViewController contains 3 view
 ### IndoorLocationManager
 IndoorLocationManager manage the beacon part and heading part from CoreLocation. The app use trained model to estimate the user's location with beacons' RSSI. Also, in order to adjust the user's location, we fusioned the result of the model and compass sensor. 
 ```swift
-private func filterErrorWithHeading(previousLocation: Position, currentLocation: Position) -> Position {
-        
-        if previousLocation == .unknown || currentLocation == .unknown {return .unknown}
-        
-        let adjacentCells = previousLocation.adjacentCell.flatMap { (ele: [Position]) -> [Position] in
-            return ele
-        }
-        
-        // is CurrentLocation is Adjacent with previousLocation?
-        let currentDirection = headingToDirection(heading: self.heading)
+ private func adjustLocation(from previousLocation: Position, to currentLocation: Position, with heading: Double) -> Position {
+        if previousLocation == .unknown || currentLocation == .unknown {return previousLocation}
+        let adjacentCells = adjacentCells(nearby: previousLocation)
+        let currentDirection = headingToDirection(with: heading)
         if adjacentCells.contains(currentLocation) {
-
-            var candidateCells = previousLocation.adjacentCell[currentDirection.rawValue]
-            candidateCells.removeAll { $0 == .unknown }
-            // if candidate cell and direction and heading are same?, that is answer
-            if candidateCells.contains(currentLocation) {
-                return currentLocation
-            } else {
-                // if adjacent cell, direction and heading not same, go previous cell
-                return previousLocation
-            }
-        } else {
-           // if not adjacent cell, but heading of user and angle between previous location and the result are same, we judge the user moves fast.
-            let currentPosPoint = VectorService.transformCellToCGPoint(cellname: currentLocation)
-            let prevPosPoint = VectorService.transformCellToCGPoint(cellname: previousLocation)
-            let direction = headingToDirection(heading: Double(VectorService.vectorBetween2Points(from: prevPosPoint, to: currentPosPoint).angle))
-            
-            // then user can go to candidate cell with same direction
-            if direction == currentDirection {
-                var candidateCells = previousLocation.adjacentCell[direction.rawValue]
-                candidateCells.removeAll { $0 == .unknown }
-                return candidateCells.first ?? previousLocation
-            } else {
-                return previousLocation
-            }
-            
+            return locationWhenAdjacentCellInCandidateCells(from: previousLocation,
+                                                            to: currentLocation,
+                                                            with: currentDirection)
         }
+        return locationWhenAdjacentCellNotInCandidateCells(from: previousLocation,
+                                                           to: currentLocation,
+                                                           with: currentDirection)
+    }
+
+ private func locationWhenAdjacentCellNotInCandidateCells(from previousLocation: Position, to currentLocation: Position, with currentDirection: Direction) -> Position {
+        // if not adjacent cell, but heading of user and angle between previous location and the result are same, we judge the user moves fast.
+         let currentPosPoint = VectorService.transformCellToCGPoint(cellname: currentLocation)
+         let prevPosPoint = VectorService.transformCellToCGPoint(cellname: previousLocation)
+         let indicatedHeading = Double(VectorService.vectorBetween2Points(from: prevPosPoint, to: currentPosPoint).angle)
+         let direction = headingToDirection(with: indicatedHeading)
+         
+         if direction == currentDirection {
+             return candidateCells(by: previousLocation, with: direction).first ?? previousLocation
+         }
+        return previousLocation
+    }
+    
+    private func candidateCells(by previousLocation: Position, with direction: Direction) -> [Position] {
+        var candidateCells = previousLocation.adjacentCell[direction.rawValue]
+        removeUnknownCellFromCandidateCells(candidateCells: &candidateCells)
+        return candidateCells
+    }
+    
+    private func locationWhenAdjacentCellInCandidateCells(from previousLocation: Position, to currentLocation: Position, with currentDirection: Direction) -> Position {
+        
+        let candidateCells = candidateCells(by: previousLocation, with: currentDirection)
+
+        if candidateCells.contains(currentLocation) {
+            return currentLocation
+        }
+        return previousLocation
+    }
+    
+    private func removeUnknownCellFromCandidateCells(candidateCells: inout [Position]) {
+        candidateCells.removeAll { $0 == .unknown }
     }
 ```
 
